@@ -1,5 +1,5 @@
-### 个人总结Wiki
+### 个人技术总结 Wiki
 
-[lua table](https://github.com/chenyunxiong/Study-Notes/wiki/Table) lua table总结
+[lua table](https://github.com/chenyunxiong/Study-Notes/wiki/Table) 笔记
 
 
