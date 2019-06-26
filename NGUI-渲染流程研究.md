@@ -56,35 +56,35 @@ UIPanel 保存了子节点下的所有UIWidget元素，这里 *depth* 变化以�
    }
    ```
 
-   插入一个新的 *UIWidget* 必然会调用一次 *FindDrawCall()* 方法，根据 *UIWidget* 的 *depth* 将新插入的 *UIWidget* 放入到合适的 DrawCall 中。
+插入一个新的 *UIWidget* 必然会调用一次 *FindDrawCall()* 方法，根据 *UIWidget* 的 *depth* 将新插入的 *UIWidget* 放入到合适的 DrawCall 中。
 
 3. FindDrawCall()
 
-   ```
+```
    public UIDrawCall FindDrawCall (UIWidget w){
-   	... //省略部分
-   	for (int i = 0; i < drawCalls.Count; ++i){
-   		UIDrawCall dc = drawCalls[i];
-   		int dcStart = (i == 0) ? int.MinValue : drawCalls[i - 1].depthEnd + 1;
-   		int dcEnd = (i + 1 == drawCalls.Count) ? int.MaxValue : drawCalls[i + 1].depthStart - 1;
-   		if (dcStart <= depth && dcEnd >= depth) {
-   		    if (dc.baseMaterial == mat && dc.shader == shader && dc.mainTexture == tex) {
-   		    if (w.isVisible){
-   		        w.drawCall = dc;
-   		        if (w.hasVertices) dc.isDirty = true;
-   		        return dc;
-   		    }
-   	        }
-   	        else mRebuild = true;
-   	        return null;
-   	}
-   }
-   mRebuild = true;
-   	return null;
+       .... //省略部分
+       for (int i = 0; i < drawCalls.Count; ++i){
+           UIDrawCall dc = drawCalls[i];
+   	   int dcStart = (i == 0) ? int.MinValue : drawCalls[i - 1].depthEnd + 1;
+   	   int dcEnd = (i + 1 == drawCalls.Count) ? int.MaxValue : drawCalls[i + 1].depthStart - 1;
+   	   if (dcStart <= depth && dcEnd >= depth) {
+   	       if (dc.baseMaterial == mat && dc.shader == shader && dc.mainTexture == tex) {
+   	           if (w.isVisible){
+   		       w.drawCall = dc;
+   		       if (w.hasVertices) dc.isDirty = true;
+   		           return dc;
+   		   }
+   	       }
+   	       else mRebuild = true;
+   	       return null;
+   	   }
+     }
+     mRebuild = true;
+     return null;
 }
-   ```
+```
 
-   遍历所属 *UIPanel* 所有的 *DrawCall*，如果当前 *UIWidget* 的 *depth* 在其中一个 drawCall的范围之内，则将此DrawCall赋值给当前 *UIWidget*
+遍历所属 *UIPanel* 所有的 *DrawCall*，如果当前 *UIWidget* 的 *depth* 在其中一个 drawCall的范围之内，则将此DrawCall赋值给当前 *UIWidget*
 
 以上可知：增删 *UIWidget* 以后，UIPanel 保存的 UIDrawCall 跟 widgets list 都会跟着刷新一遍。那么什么情况下会有*UIWidget* 增删操作呢。有两种：
 
