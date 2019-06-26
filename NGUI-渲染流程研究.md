@@ -17,7 +17,6 @@ set{
 #if UNITY_EDITOR
 	NGUITools.SetDirty(this);
 #endif
-	}
 }
 ```
 
